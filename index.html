@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QTSTORE</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { font-family: sans-serif; background-color: #121214; color: #ffffff; padding: 20px; margin: 0; }
+        h2 { text-align: center; color: #38bdf8; }
+        .product-card { background-color: #1a1a1e; border: 1px solid #2d2d34; border-radius: 12px; padding: 15px; margin-bottom: 15px; }
+        .title { font-size: 18px; font-weight: bold; }
+        .desc { font-size: 13px; color: #94a3b8; margin: 5px 0; }
+        .price { font-size: 16px; color: #4ade80; font-weight: bold; }
+        .buy-btn { background-color: #2563eb; color: white; border: none; border-radius: 6px; padding: 10px; width: 100%; font-weight: bold; margin-top: 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h2>QTSTORE 🎬</h2>
+    <div class="product-card">
+        <div class="title">Премиум Бот-Уникализатор</div>
+        <div class="desc">Обход фильтров и наложение баннеров.</div>
+        <div class="price">299 ₽</div>
+        <button class="buy-btn" onclick="orderProduct('Премиум Бот-Уникализатор', 299)">Заказать</button>
+    </div>
+    <div class="product-card">
+        <div class="title">Пак сочных футажей (100+)</div>
+        <div class="desc">Трендовые эффекты и переходы для ТТ.</div>
+        <div class="price">149 ₽</div>
+        <button class="buy-btn" onclick="orderProduct('Пак сочных футажей (100+)', 149)">Заказать</button>
+    </div>
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+        function orderProduct(name, price) {
+            tg.sendData(JSON.stringify({product: name, price: price}));
+            tg.close();
+        }
+    </script>
+</body>
+</html>
