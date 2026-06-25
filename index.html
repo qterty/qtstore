@@ -10,24 +10,85 @@
     <script src="https://tg.dev/js/telegram-web-app.js"></script>
     <style>
         body { font-family: sans-serif; background-color: #121214; color: #ffffff; padding: 20px; margin: 0; }
-        h2 { text-align: center; color: #38bdf8; }
+        h2 { text-align: center; color: #38bdf8; margin-bottom: 5px; }
+        .subtitle { text-align: center; color: #94a3b8; font-size: 14px; margin-bottom: 25px; }
+        .section-title { font-size: 16px; color: #eab308; font-weight: bold; margin: 20px 0 10px 0; border-left: 3px solid #eab308; padding-left: 8px; }
         .product-card { background-color: #1a1a1e; border: 1px solid #2d2d34; border-radius: 12px; padding: 15px; margin-bottom: 15px; }
         .title { font-size: 18px; font-weight: bold; }
         .desc { font-size: 13px; color: #94a3b8; margin: 5px 0; }
         .price { font-size: 16px; color: #4ade80; font-weight: bold; }
+        .stars-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 25px; }
+        .star-card { background-color: #1a1a1e; border: 1px solid #eab308; border-radius: 12px; padding: 12px; text-align: center; }
+        .star-amount { font-size: 20px; font-weight: bold; color: #facc15; margin-bottom: 5px; }
         .buy-btn { background-color: #2563eb; color: white; border: none; border-radius: 6px; padding: 10px; width: 100%; font-weight: bold; margin-top: 10px; cursor: pointer; }
+        .star-btn { background-color: #eab308; color: #000000; }
     </style>
 </head>
 <body>
     <h2>QTSTORE 🎬</h2>
+    <div class="subtitle">Цифровые товары и Telegram Stars</div>
     
+    <div class="section-title">⭐ TELEGRAM STARS</div>
+    <div class="stars-grid">
+        <div class="star-card">
+            <div class="star-amount">50 ⭐</div>
+            <div class="price">75 ₽</div>
+            <button class="buy-btn star-btn" onclick="orderProduct('Telegram Stars (50 шт)', 75)">Купить</button>
+        </div>
+        <div class="star-card">
+            <div class="star-amount">100 ⭐</div>
+            <div class="price">150 ₽</div>
+            <button class="buy-btn star-btn" onclick="orderProduct('Telegram Stars (100 шт)', 150)">Купить</button>
+        </div>
+        <div class="star-card">
+            <div class="star-amount">150 ⭐</div>
+            <div class="price">215 ₽</div>
+            <button class="buy-btn star-btn" onclick="orderProduct('Telegram Stars (150 шт)', 215)">Купить</button>
+        </div>
+        <div class="star-card">
+            <div class="star-amount">200 ⭐</div>
+            <div class="price">285 ₽</div>
+            <button class="buy-btn star-btn" onclick="orderProduct('Telegram Stars (200 шт)', 285)">Купить</button>
+        </div>
+        <div class="star-card">
+            <div class="star-amount">250 ⭐</div>
+            <div class="price">355 ₽</div>
+            <button class="buy-btn star-btn" onclick="orderProduct('Telegram Stars (250 шт)', 355)">Купить</button>
+        </div>
+        <div class="star-card">
+            <div class="star-amount">300 ⭐</div>
+            <div class="price">425 ₽</div>
+            <button class="buy-btn star-btn" onclick="orderProduct('Telegram Stars (300 шт)', 425)">Купить</button>
+        </div>
+        <div class="star-card">
+            <div class="star-amount">350 ⭐</div>
+            <div class="price">495 ₽</div>
+            <button class="buy-btn star-btn" onclick="orderProduct('Telegram Stars (350 шт)', 495)">Купить</button>
+        </div>
+        <div class="star-card">
+            <div class="star-amount">400 ⭐</div>
+            <div class="price">565 ₽</div>
+            <button class="buy-btn star-btn" onclick="orderProduct('Telegram Stars (400 шт)', 565)">Купить</button>
+        </div>
+        <div class="star-card">
+            <div class="star-amount">450 ⭐</div>
+            <div class="price">635 ₽</div>
+            <button class="buy-btn star-btn" onclick="orderProduct('Telegram Stars (450 шт)', 635)">Купить</button>
+        </div>
+        <div class="star-card">
+            <div class="star-amount">500 ⭐</div>
+            <div class="price">700 ₽</div>
+            <button class="buy-btn star-btn" onclick="orderProduct('Telegram Stars (500 шт)', 700)">Купить</button>
+        </div>
+    </div>
+
+    <div class="section-title">📦 НАШИ ТОВАРЫ</div>
     <div class="product-card">
         <div class="title">Премиум Бот-Уникализатор</div>
         <div class="desc">Обход фильтров и наложение баннеров.</div>
         <div class="price">299 ₽</div>
         <button class="buy-btn" onclick="orderProduct('Премиум Бот-Уникализатор', 299)">Заказать</button>
     </div>
-
     <div class="product-card">
         <div class="title">Пак сочных футажей (100+)</div>
         <div class="desc">Трендовые эффекты и переходы для ТТ.</div>
@@ -38,14 +99,8 @@
     <script>
         const tg = window.Telegram.WebApp;
         tg.expand();
-
         function orderProduct(name, price) {
-            const data = {
-                product: name,
-                price: price
-            };
-            // Отправка данных боту
-            tg.sendData(JSON.stringify(data));
+            tg.sendData(JSON.stringify({product: name, price: price}));
             tg.close(); 
         }
     </script>
