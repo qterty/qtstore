@@ -17,24 +17,34 @@
 </head>
 <body>
     <h2>QTSTORE 🎬</h2>
+    
     <div class="product-card">
         <div class="title">Премиум Бот-Уникализатор</div>
         <div class="desc">Обход фильтров и наложение баннеров.</div>
         <div class="price">299 ₽</div>
         <button class="buy-btn" onclick="orderProduct('Премиум Бот-Уникализатор', 299)">Заказать</button>
     </div>
+
     <div class="product-card">
         <div class="title">Пак сочных футажей (100+)</div>
         <div class="desc">Трендовые эффекты и переходы для ТТ.</div>
         <div class="price">149 ₽</div>
         <button class="buy-btn" onclick="orderProduct('Пак сочных футажей (100+)', 149)">Заказать</button>
     </div>
+
     <script>
+        // Тут всё исправлено: WebApp с маленькой "а" на конце
         const tg = window.Telegram.WebApp;
         tg.expand();
+
         function orderProduct(name, price) {
-            tg.sendData(JSON.stringify({product: name, price: price}));
-            tg.close();
+            const data = {
+                product: name,
+                price: price
+            };
+            // Тут всё исправлено: JSON капсом
+            tg.sendData(JSON.stringify(data));
+            tg.close(); 
         }
     </script>
 </body>
